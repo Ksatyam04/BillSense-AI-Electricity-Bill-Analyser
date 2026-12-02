@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f5f7">
+  <meta name="description" content="Compare sample electricity bills using progressive tariffs.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>BillSense · Electricity bill calculator</title>
+  <link rel="stylesheet" href="bill.css">
+  <script type="module" src="bill.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <p class="wordmark">BillSense</p>
+      <p class="edition">Synthetic tariff demo</p>
+    </header>
+    <div class="intro">
+      <h1>Electricity bill<br>calculator</h1>
+      <p>See how your units move through each rate slab. Compare two consumption levels under the same sample tariff.</p>
+    </div>
+    <div class="workspace">
+      <form id="scenario">
+        <h2>Consumption</h2>
+        <label for="tariff">Sample tariff</label>
+        <select id="tariff"><option value="household">Household sample</option><option value="apartment">Apartment sample</option></select>
+        <div class="inputs">
+          <div><label for="baseline">Current usage (kWh)</label><input id="baseline" type="number" min="0" max="5000" step="1" value="185" required></div>
+          <div><label for="proposed">Proposed usage (kWh)</label><input id="proposed" type="number" min="0" max="5000" step="1" value="140" required></div>
+        </div>
+        <button type="submit">Compare bills</button>
+        <p id="hint">Sample rates, fixed charges and duties are fictional. Amounts are in INR.</p>
+        <p id="notice" role="status"></p>
+      </form>
+      <section class="summary" aria-labelledby="result-title">
+        <h2 id="result-title">Bill comparison</h2>
+        <dl>
+          <div><dt>Current bill</dt><dd id="current-total"></dd></div>
+          <div><dt>Proposed bill</dt><dd id="proposed-total"></dd></div>
+          <div class="difference"><dt id="difference-label">Difference</dt><dd id="difference"></dd></div>
+        </dl>
+      </section>
+      <section class="breakdown" aria-labelledby="breakdown-title">
+        <h2 id="breakdown-title">Charge breakdown</h2>
+        <table>
+          <thead><tr><th scope="col">Charge</th><th scope="col">Current</th><th scope="col">Proposed</th></tr></thead>
+          <tbody id="charges"></tbody>
+        </table>
+      </section>
+      <section class="breakdown" aria-labelledby="slabs-title">
+        <h2 id="slabs-title">Energy by slab</h2>
+        <table>
+          <thead><tr><th scope="col">Slab and rate</th><th scope="col">Current</th><th scope="col">Proposed</th></tr></thead>
+          <tbody id="slabs"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
