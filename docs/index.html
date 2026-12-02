@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f0f5f7">
-  <meta name="description" content="Compare sample electricity bills using progressive tariffs.">
+  <meta name="description" content="Compare sample electricity bills or itemize one from a synthetic text file.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>BillSense · Electricity bill calculator</title>
   <link rel="stylesheet" href="bill.css">
@@ -18,7 +18,7 @@
     </header>
     <div class="intro">
       <h1>Electricity bill<br>calculator</h1>
-      <p>See how your units move through each rate slab. Compare two consumption levels under the same sample tariff.</p>
+      <p>Compare two consumption levels under the same sample tariff or <a href="#import-title">import a synthetic bill</a>.</p>
     </div>
     <div class="workspace">
       <form id="scenario">
@@ -53,6 +53,25 @@
         <table>
           <thead><tr><th scope="col">Slab and rate</th><th scope="col">Current</th><th scope="col">Proposed</th></tr></thead>
           <tbody id="slabs"></tbody>
+        </table>
+      </section>
+    </div>
+    <div class="workspace import-workspace">
+      <form id="import" aria-labelledby="import-title">
+        <h2 id="import-title">Import a synthetic bill</h2>
+        <p id="import-hint">Choose a BillSense synthetic .txt file up to 256 bytes. The file is read in this browser. <a href="sample.txt" download>Download a sample file</a>.</p>
+        <label for="bill-file">Synthetic bill file</label>
+        <input id="bill-file" type="file" accept=".txt" aria-describedby="import-hint" required>
+        <button type="submit">Calculate imported bill</button>
+        <p id="import-notice" role="status" aria-atomic="true"></p>
+      </form>
+      <section id="import-result" class="breakdown" aria-labelledby="import-result-title" hidden>
+        <h2 id="import-result-title">Imported bill</h2>
+        <p id="import-details"></p>
+        <table>
+          <thead><tr><th scope="col">Charge</th><th scope="col">Amount</th></tr></thead>
+          <tbody id="import-charges"></tbody>
+          <tfoot><tr><th scope="row">Total</th><td id="import-total"></td></tr></tfoot>
         </table>
       </section>
     </div>

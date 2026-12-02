@@ -10,6 +10,8 @@ main { width: min(100% - 2.25rem, 72rem); margin: auto; padding: 0 0 3rem; }
 h1 { margin: 0; font: 400 clamp(3rem, 8vw, 6rem)/.95 Georgia, serif; letter-spacing: -.06em; }
 .intro p { max-width: 31ch; color: #345667; margin: 0; font-size: 1.1rem; }
 .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.workspace > * { min-width: 0; }
+.import-workspace { margin-top: 1.1rem; align-items: start; }
 h2 { font: 400 1.56rem/1.15 Georgia, serif; margin: 0 0 1.1rem; }
 form, .summary, .breakdown { padding: clamp(1rem, 3vw, 1.75rem); background: #fff; border-top: 2px solid #7e9ca8; }
 .summary { background: #163e50; color: #f7fcfd; border: 0; }
@@ -20,8 +22,12 @@ input, select { width: 100%; padding: .35rem .5rem; border: 1px solid #7e9ca8; b
 button { background: #143e50; color: white; border: 0; padding: .5rem .9rem; cursor: pointer; }
 button:hover { background: #225f76; }
 :focus-visible { outline: 2px solid #007287; outline-offset: 2px; }
-#hint, #notice { font-size: .86rem; color: #345667; }
+#hint, #notice, #import-hint, #import-notice { font-size: .86rem; color: #345667; }
 #notice:empty { display: none; }
+#import-notice { margin: .75rem 0 0; }
+#import-notice:empty { margin: 0; }
+#bill-file { margin-bottom: .8rem; }
+a { color: #145775; }
 dl { margin: 0; }
 dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .42rem 0; }
 dd { margin: 0; font: 400 clamp(1.2rem, 2.7vw, 2.3rem)/1.22 Georgia, serif; text-align: right; white-space: nowrap; }
@@ -29,6 +35,7 @@ dd { margin: 0; font: 400 clamp(1.2rem, 2.7vw, 2.3rem)/1.22 Georgia, serif; text
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 td, th { padding: .55rem .25rem; border-bottom: 1px solid #cedae0; font-size: .9rem; text-align: right; }
 th:first-child { text-align: left; font-weight: 600; }
+tfoot { font-weight: 700; }
 @media (max-width: 720px) {
   .intro { display: block; }
   .intro p { margin-top: .8rem; }

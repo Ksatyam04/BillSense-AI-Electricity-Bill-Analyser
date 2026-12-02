@@ -1,0 +1,3 @@
+BillSense synthetic bill v1
+tariff=apartment
+kwh=187
