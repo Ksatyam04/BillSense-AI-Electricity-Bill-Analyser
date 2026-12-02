@@ -59,9 +59,9 @@
     <div class="workspace import-workspace">
       <form id="import" aria-labelledby="import-title">
         <h2 id="import-title">Import a synthetic bill</h2>
-        <p id="import-hint">Choose a BillSense synthetic .txt file up to 256 bytes. The file is read in this browser. <a href="sample.txt" download>Download a sample file</a>.</p>
+        <p id="import-hint">Choose a BillSense synthetic .txt or .csv file up to 256 bytes. For CSV, use the header <code>tariff,kwh</code> and one row such as <code>apartment,187</code>. The file is read in this browser. <a href="sample.txt" download>Download a sample file</a>.</p>
         <label for="bill-file">Synthetic bill file</label>
-        <input id="bill-file" type="file" accept=".txt" aria-describedby="import-hint" required>
+        <input id="bill-file" type="file" accept=".txt,.csv" aria-describedby="import-hint" required>
         <button type="submit">Calculate imported bill</button>
         <p id="import-notice" role="status" aria-atomic="true"></p>
       </form>

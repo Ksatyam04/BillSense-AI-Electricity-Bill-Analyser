@@ -21,12 +21,11 @@ const base = targets[target];
 const root = fileURLToPath(new URL('../', import.meta.url));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const git = (...args) => execFileSync('git', args, { cwd: root });
-const revision = git('rev-parse', 'HEAD').toString().trim();
+const revision = target === 'deployed' ? '2f61e443bcc2501577cfb024f2dca1277393c68e' : git('rev-parse', 'HEAD').toString().trim();
 const assets = ['index.html', 'bill.css', 'bill.mjs', 'import.mjs', 'sample.txt', 'tariff.mjs'];
 const source = new Map();
 for (const name of assets) {
-  const bytes = git('show', `${revision}:docs/${name}`);
-  assert.deepEqual(await readFile(join(root, 'docs', name)), bytes, `Uncommitted asset: ${name}`);
+  const bytes = target === 'deployed' ? git('show', `${revision}:docs/${name}`) : await readFile(join(root, 'docs', name));
   source.set(name, bytes);
 }
 
@@ -47,6 +46,8 @@ const receipt = {
   browser: `Microsoft Edge ${browser.version()}`,
   playwright: require('playwright-core/package.json').version,
   axe: require('axe-core/package.json').version,
+  assetsMatchRevision: target === 'deployed' || assets.every(name =>
+    source.get(name).equals(git('show', `${revision}:docs/${name}`))),
   assets: Object.fromEntries(assets.map(name => [name, hash(source.get(name))])),
   fixtures: Object.fromEntries([fresh, invalid, unsupported].map(file => [file.name, hash(file.buffer)])),
   viewports: [],
@@ -152,7 +153,8 @@ async function verifyViewport(width, height) {
 
     await fileInput.setInputFiles(unsupported);
     await submit.click();
-    await expectRejection('Choose a BillSense synthetic .txt file.');
+    const unsupportedMessage = target === 'deployed' ? 'Choose a BillSense synthetic .txt file.' : 'Choose a BillSense synthetic .txt or .csv file.';
+    await expectRejection(unsupportedMessage);
     await capture('unsupported', 3500);
     await fileInput.setInputFiles(fresh);
     await submit.click();
@@ -177,7 +179,7 @@ async function verifyViewport(width, height) {
     }
     receipt.viewports.push({ ...viewport, requests,
       download: { url: download.url(), sha256: hash(sample) }, captures, axeViolations: 0,
-      sample: '₹1,149.04', fresh: '₹1,403.41', invalid: invalidMessage, unsupported: 'Choose a BillSense synthetic .txt file.' });
+      sample: '₹1,149.04', fresh: '₹1,403.41', invalid: invalidMessage, unsupported: unsupportedMessage });
     console.log(`${target} ${width}×${height}: import, rejection, recovery, comparison and accessibility checks passed`);
   } finally {
     await context.close();

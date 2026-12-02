@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BillSense · Document review</title>
+  <link rel="stylesheet" href="/demo/bill.css">
+  <link rel="stylesheet" href="/review.css">
+  <script type="module" src="/review.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <p class="wordmark">BillSense</p>
+      <a href="/demo/">Tariff simulator</a>
+    </header>
+    <div class="intro">
+      <h1>Document review</h1>
+      <p>Check the values extracted from a synthetic bill and calculate its charges using fictional tariffs.</p>
+    </div>
+    <form id="upload" aria-labelledby="upload-title">
+      <h2 id="upload-title">Open a synthetic PDF</h2>
+      <p id="file-hint">Use one page of selectable text in the BillSense template, up to 128 KiB. The file is processed on this computer. <a href="/sample.pdf" download>Download a sample PDF</a>.</p>
+      <label for="document">Bill document</label>
+      <input id="document" type="file" accept=".pdf" aria-describedby="file-hint" required>
+      <button type="submit">Extract fields</button>
+      <p class="notice" id="extract-status" role="status"></p>
+    </form>
+    <div id="review" class="workspace" hidden>
+      <section class="breakdown" aria-labelledby="source-title">
+        <h2 id="source-title">Extracted text</h2>
+        <pre id="source"></pre>
+      </section>
+      <form id="confirm" aria-labelledby="confirm-title" novalidate>
+        <h2 id="confirm-title">Review fields</h2>
+        <div class="inputs">
+          <div>
+            <label for="review-tariff">Sample tariff</label>
+            <select id="review-tariff" required>
+              <option value="">Choose a tariff</option>
+              <option value="household">Household sample</option>
+              <option value="apartment">Apartment sample</option>
+            </select>
+          </div>
+          <div>
+            <label for="review-usage">Usage (kWh)</label>
+            <input id="review-usage" type="text" inputmode="numeric" maxlength="10" aria-describedby="usage-hint" required>
+          </div>
+        </div>
+        <p id="usage-hint">Use a whole number from 0 to 5,000 kWh.</p>
+        <button type="submit">Confirm and calculate</button>
+        <p class="notice" id="confirm-status" role="status"></p>
+      </form>
+    </div>
+    <section id="result" class="breakdown" aria-labelledby="result-title" hidden>
+      <div class="result-heading">
+        <div><h2 id="result-title">Reviewed bill</h2><p id="result-inputs"></p></div>
+        <p id="result-total"></p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Charge</th><th scope="col">Amount (INR)</th></tr></thead>
+        <tbody id="result-charges"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

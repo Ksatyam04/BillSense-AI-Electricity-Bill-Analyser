@@ -29,8 +29,8 @@ test('accepts the supported line endings, an optional BOM, and usage endpoints',
 });
 
 test('rejects unsupported, empty, oversized, unreadable, and malformed UTF-8 files', async () => {
-  await assert.rejects(importBill(), /synthetic \.txt/);
-  await assert.rejects(importBill(file(sample, 'sample.pdf')), /synthetic \.txt/);
+  await assert.rejects(importBill(), /synthetic \.txt or \.csv/);
+  await assert.rejects(importBill(file(sample, 'sample.pdf')), /synthetic \.txt or \.csv/);
   await assert.rejects(importBill(file('')), /between 1 and 256 bytes/);
   await assert.rejects(importBill(file('a'.repeat(257))), /between 1 and 256 bytes/);
   await assert.rejects(importBill(file(Uint8Array.of(0xc3, 0x28))), /UTF-8/);
@@ -38,6 +38,18 @@ test('rejects unsupported, empty, oversized, unreadable, and malformed UTF-8 fil
     name: 'unreadable.txt', size: 40,
     async arrayBuffer() { throw new Error('File is unavailable'); },
   }), /could not be read/);
+});
+
+test('imports one synthetic CSV record through the same tariff calculator', async () => {
+  const result = await importBill(file('\uFEFFtariff,kwh\r\napartment,215\r\n', 'synthetic.CSV'));
+  assert.equal(result.units, 215);
+  assert.deepEqual(result.charges.rows.map(slab => slab.amount), [24_000, 61_000, 33_600]);
+  assert.equal(result.charges.total, 140_341);
+  for (const csv of ['tariff,kwh', 'kwh,tariff\n215,apartment', 'tariff,kwh\napartment,215,extra',
+    'tariff,kwh\napartment,215\nhousehold,140']) {
+    await assert.rejects(importBill(file(csv, 'invalid.csv')), /CSV header/);
+  }
+  await assert.rejects(importBill(file('tariff,kwh\napartment,=2+2', 'invalid.csv')), /whole kWh/);
 });
 
 test('rejects malformed records, unknown tariffs, and usage outside the format', async () => {
