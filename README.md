@@ -2,7 +2,9 @@
 
 BillSense calculates sample electricity bills with fictional tariffs and amounts in INR. Use the local PDF review to inspect extracted fields before calculating, or use the static tariff simulator to compare typed usage and import synthetic TXT or CSV files.
 
-[Open the deployed TXT demo](https://ksatyam04.github.io/BillSense-AI-Electricity-Bill-Analyser/) · [Historical deployment verification](IMPORT_VERIFICATION.md)
+[Open the original dashboard](https://ksatyam04.github.io/BillSense-AI-Electricity-Bill-Analyser/original/) · [Compare usage and import a bill](https://ksatyam04.github.io/BillSense-AI-Electricity-Bill-Analyser/) · [Historical deployment verification](IMPORT_VERIFICATION.md)
+
+The dashboard opens with a calculated 187 kWh example. Change the tariff or usage to recalculate, or follow **Import TXT or CSV** to itemize a synthetic sample file.
 
 ## Review a PDF locally
 

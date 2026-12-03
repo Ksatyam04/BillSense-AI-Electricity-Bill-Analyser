@@ -19,6 +19,9 @@ const staticFiles = new Map([
   ['/demo/import.mjs', ['../docs/import.mjs', 'text/javascript']],
   ['/demo/tariff.mjs', ['../docs/tariff.mjs', 'text/javascript']],
   ['/demo/sample.txt', ['../docs/sample.txt', 'text/plain']],
+  ['/demo/original/', ['../docs/original/index.html', 'text/html']],
+  ['/demo/original/original.css', ['../docs/original/original.css', 'text/css']],
+  ['/demo/original/original.mjs', ['../docs/original/original.mjs', 'text/javascript']],
 ]);
 
 function pdfText(executable, bytes) {

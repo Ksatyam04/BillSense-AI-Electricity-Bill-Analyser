@@ -9,11 +9,10 @@ const money = paise => inr.format(paise / 100);
 
 form.addEventListener('input', () => {
   dashboard.hidden = true;
-  notice.textContent = '';
+  notice.textContent = 'Select Calculate bill to update the total.';
 });
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
+function calculate({ initial = false } = {}) {
   try {
     const input = new FormData(form);
     const units = input.get('units').trim();
@@ -22,6 +21,7 @@ form.addEventListener('submit', event => {
     document.querySelector('#kv-u').textContent = String(Number(units));
     document.querySelector('#kv-a').textContent = money(result.total);
     document.querySelector('#kv-e').textContent = money(result.energy);
+    document.querySelector('#kv-sample').textContent = initial ? 'Starting example' : 'Latest calculation';
     const lines = [['Energy', result.energy], ['Fixed charge', result.fixed], ['Fuel surcharge', result.fuel],
       ['Duty', result.duty], ['Total', result.total]];
     charges.replaceChildren(...lines.map(([label, amount]) => {
@@ -37,10 +37,16 @@ form.addEventListener('submit', event => {
       return row;
     }));
     dashboard.hidden = false;
-    notice.textContent = 'Calculated ' + money(result.total) + '.';
+    notice.textContent = initial ? '' : 'Calculated ' + money(result.total) + '.';
   } catch (error) {
     dashboard.hidden = true;
     charges.replaceChildren();
     notice.textContent = error.message;
   }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  calculate();
 });
+calculate({ initial: true });

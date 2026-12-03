@@ -36,6 +36,12 @@ test('the local HTTP reader extracts selectable text without calculating or stor
     text: `${header}\nTariff: other\nConsumption: 206.5 kWh`, tariff: 'other', usage: '206.5',
   });
   assert.equal((await fetch(`${url}/demo/`)).status, 200);
+  const dashboard = await fetch(`${url}/demo/original/`);
+  assert.equal(dashboard.status, 200);
+  assert.match(await dashboard.text(), /Import TXT or CSV/);
+  for (const asset of ['original.css', 'original.mjs']) {
+    assert.equal((await fetch(`${url}/demo/original/${asset}`)).status, 200);
+  }
   assert.equal((await fetch(`${url}/SPEC.md`)).status, 404);
 });
 
