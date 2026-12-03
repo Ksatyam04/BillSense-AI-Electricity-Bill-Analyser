@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src data:; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>BillSense · Original dashboard</title>
+  <link rel="stylesheet" href="original.css">
+  <script type="module" src="original.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sb-top"><div class="logo-row"><div class="logo-icon" aria-hidden="true">₹</div>
+        <div class="logo-name">Bill<em>Sense</em></div></div></div>
+      <nav class="sb-nav" aria-label="BillSense views">
+        <a class="nav-item active" href="#dashboard">Dashboard</a>
+        <a class="nav-item" href="#manual">Manual entry</a>
+        <a class="nav-item" href="../">Tariff simulator</a>
+        <a class="nav-item" href="https://github.com/Ksatyam04/BillSense-AI-Electricity-Bill-Analyser/blob/9a8b7d145510dac10889d62a70945b8fe819beb0/templates/index.html">Original HTML</a>
+      </nav>
+    </aside>
+    <main class="main" id="dashboard">
+      <header class="ph"><div class="ph-row"><div>
+        <h1 class="ph-title">Dashboard</h1>
+        <p class="ph-sub">Original BillSense interface · Fictional sample tariffs</p>
+      </div><a class="btn btn-p" href="#manual">Add bill</a></div></header>
+      <section id="manual" class="card" aria-labelledby="manual-title">
+        <div class="ch"><h2 class="ct" id="manual-title">Manual Entry</h2></div>
+        <form id="bill-entry">
+          <div class="g2">
+            <div class="fg"><label class="fl" for="m-discom">Sample tariff</label>
+              <select class="fc" id="m-discom" name="tariff">
+                <option value="household">Household sample</option><option value="apartment" selected>Apartment sample</option>
+              </select></div>
+            <div class="fg"><label class="fl" for="m-units">Units consumed (kWh)</label>
+              <input class="fc" id="m-units" name="units" inputmode="numeric" value="187" required></div>
+          </div>
+          <button class="btn btn-p" type="submit">Calculate bill</button>
+          <p id="m-notice" role="status" class="ph-sub"></p>
+        </form>
+      </section>
+      <section id="db-content" aria-label="Calculated bill" hidden>
+        <div class="kpi-grid">
+          <div class="kpi ku"><div class="kpi-lbl">Units Consumed</div><div class="kpi-val" id="kv-u"></div><div class="kpi-sub">kWh</div></div>
+          <div class="kpi ka"><div class="kpi-lbl">Amount Due</div><div class="kpi-val" id="kv-a"></div><div class="kpi-sub">Sample total</div></div>
+          <div class="kpi kr"><div class="kpi-lbl">Energy Charges</div><div class="kpi-val" id="kv-e"></div><div class="kpi-sub">Before fixed charge, surcharge and duty</div></div>
+        </div>
+        <div class="card"><div class="ch"><h2 class="ct">Charge Breakdown</h2></div><dl id="charge-rows"></dl></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
